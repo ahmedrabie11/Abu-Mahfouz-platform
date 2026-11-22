@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصة طلاب تانية بكالوريا — أوفلاين</title>
+<style>
+:root {
+--bg-auth: #ffffff;
+--text-auth: #000000;
+--bg-app: #f4f6f9;
+--card: #ffffff;
+--primary: #1d4ed8;
+--primary-dark: #1e3a8a;
+--accent-blue: #2563eb;
+--border: #d1d5db;
+--text-main: #111827;
+--muted: #4b5563;
+--success: #15803d;
+--success-bg: #dcfce7;
+--warn: #b45309;
+--warn-bg: #fef3c7;
+--danger: #b91c1c;
+--danger-bg: #fee2e2;
+}
+
+* {
+box-sizing: border-box;
+font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+margin: 0;
+padding: 0;
+background: var(--bg-app);
+color: var(--text-main);
+min-height: 100vh;
+}
+
+/* شاشة تسجيل الدخول / إنشاء حساب: بيضاء بالكامل ونص أسود */
+#authScreen {
+background: var(--bg-auth);
+color: var(--text-auth);
+min-height: 100vh;
+padding: 24px 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.auth-container {
+width: 100%;
+max-width: 680px;
+background: var(--bg-auth);
+color: var(--text-auth);
+border: 2px solid #000000;
+border-radius: 10px;
+padding: 20px;
+}
+
+.auth-title {
+text-align: center;
+color: #000000;
+margin: 0 0 6px 0;
+font-size: 1.5rem;
+font-weight: 700;
+}
+
+.auth-subtitle {
+text-align: center;
+color: #000000;
+margin: 0 0 20px 0;
+font-size: 0.95rem;
+}
+
+/* إنشاء حساب على اليمين وتسجيل الدخول على الشمال */
+.auth-choice-row {
+display: flex;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 22px;
+direction: rtl;
+}
+
+.auth-choice-btn {
+flex: 1;
+padding: 12px 14px;
+font-size: 1rem;
+font-weight: 700;
+background: #ffffff;
+color: #000000;
+border: 2px solid #000000;
+border-radius: 8px;
+cursor: pointer;
+}
+
+.auth-choice-btn.active {
+background: #000000;
+color: #ffffff;
+}
+
+.form-group {
+margin-bottom: 14px;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 6px;
+font-weight: 700;
+color: #000000;
+}
+
+#authScreen input,
+#authScreen select {
+width: 100%;
+padding: 10px 12px;
+border: 1.5px solid #000000;
+border-radius: 6px;
+background: #ffffff;
+color: #000000;
+font-size: 0.95rem;
+}
+
+.auth-submit-btn {
+width: 100%;
+padding: 12px;
+background: #000000;
+color: #ffffff;
+border: 2px solid #000000;
+border-radius: 8px;
+font-size: 1rem;
+font-weight: 700;
+cursor: pointer;
+margin-top: 8px;
+}
+
+.track-card {
+border: 1.5px solid #000000;
+border-radius: 8px;
+padding: 12px;
+margin-bottom: 12px;
+background: #ffffff;
+color: #000000;
+}
+
+.track-card h4 {
+margin: 0 0 8px 0;
+color: #000000;
+}
+
+.inline-options {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.inline-options label {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-weight: 600 !important;
+margin: 0 !important;
+cursor: pointer;
+}
+
+.inline-options input[type="radio"] {
+width: auto !important;
+}
+
+/* التطبيق الرئيسي بعد الدخول */
+#mainApp {
+display: none;
+padding-bottom: 90px;
+}
+
+.top-bar {
+background: var(--primary-dark);
+color: #ffffff;
+padding: 14px 18px;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
+
+.top-bar-user {
+font-size: 0.9rem;
+}
+
+.logout-btn {
+background: rgba(255, 255, 255, 0.15);
+color: #ffffff;
+border: 1px solid #ffffff;
+padding: 6px 12px;
+border-radius: 6px;
+cursor: pointer;
+font-size: 0.85rem;
+}
+
+/* الأجزاء العلوية الثلاثة: 1- جدولي | 2- متابعة الأداء | 3- الاختبارات */
+.sections-nav {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+padding: 12px 16px;
+background: #ffffff;
+border-bottom: 1px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 20;
+}
+
+.section-tab {
+padding: 12px 8px;
+border: 1.5px solid var(--primary);
+background: #ffffff;
+color: var(--primary);
+border-radius: 8px;
+font-weight: 700;
+font-size: 0.95rem;
+cursor: pointer;
+text-align: center;
+}
+
+.section-tab.active {
+background: var(--primary);
+color: #ffffff;
+}
+
+.container {
+max-width: 960px;
+margin: 16px auto;
+padding: 0 14px;
+}
+
+.panel {
+display: none;
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 18px;
+margin-bottom: 16px;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.panel.active {
+display: block;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 12px;
+}
+
+.app-input,
+.app-select,
+.app-textarea {
+width: 100%;
+padding: 9px 11px;
+border: 1px solid var(--border);
+border-radius: 7px;
+font-size: 0.95rem;
+color: var(--text-main);
+background: #ffffff;
+}
+
+.btn-primary {
+background: var(--primary);
+color: #ffffff;
+border: none;
+padding: 10px 16px;
+border-radius: 7px;
+font-weight: 700;
+cursor: pointer;
+font-size: 0.95rem;
+}
+
+.btn-secondary {
+background: #e5e7eb;
+color: #111827;
+border: none;
+padding: 8px 14px;
+border-radius: 7px;
+font-weight: 700;
+cursor: pointer;
+font-size: 0.9rem;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 14px;
+font-size: 0.9rem;
+}
+
+th, td {
+border: 1px solid var(--border);
+padding: 9px;
+text-align: right;
+}
+
+th {
+background: #eff6ff;
+color: var(--primary-dark);
+}
+
+.badge-top {
+background: var(--success-bg);
+color: var(--success);
+padding: 4px 10px;
+border-radius: 999px;
+font-weight: 700;
+font-size: 0.82rem;
+}
+
+.badge-review {
+background: var(--warn-bg);
+color: var(--warn);
+padding: 4px 10px;
+border-radius: 999px;
+font-weight: 700;
+font-size: 0.82rem;
+}
+
+.alert-box {
+padding: 12px 14px;
+border-radius: 8px;
+margin: 12px 0;
+font-weight: 600;
+}
+
+.alert-warn {
+background: var(--warn-bg);
+color: var(--warn);
+border: 1px solid #f59e0b;
+}
+
+.alert-danger {
+background: var(--danger-bg);
+color: var(--danger);
+border: 1px solid #ef4444;
+}
+
+.alert-success {
+background: var(--success-bg);
+color: var(--success);
+border: 1px solid #22c55e;
+}
+
+/* زر الذكاء الاصطناعي الأزرق أسفل اليسار في خانة جدولي */
+#offlineAiFab {
+position: fixed;
+bottom: 20px;
+left: 20px;
+width: 58px;
+height: 58px;
+border-radius: 14px;
+background: var(--accent-blue);
+color: #ffffff;
+border: 2px solid #ffffff;
+box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+font-size: 1.3rem;
+font-weight: 700;
+cursor: pointer;
+z-index: 50;
+display: none;
+align-items: center;
+justify-content: center;
+}
+
+#offlineAiModal {
+display: none;
+position: fixed;
+bottom: 88px;
+left: 20px;
+width: min(92vw, 390px);
+background: #ffffff;
+border: 2px solid var(--accent-blue);
+border-radius: 12px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+z-index: 60;
+padding: 14px;
+}
+
+#offlineAiModal.open {
+display: block;
+}
+
+.ai-output {
+background: #eff6ff;
+border-radius: 8px;
+padding: 10px;
+margin-top: 10px;
+font-size: 0.9rem;
+line-height: 1.6;
+max-height: 230px;
+overflow-y: auto;
+}
+
+.question-card {
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 12px;
+margin-bottom: 12px;
+background: #fafafa;
+}
+
+.question-card label {
+display: block;
+padding: 5px 4px;
+cursor: pointer;
+}
+
+.hidden {
+display: none !important;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== شاشة تسجيل الدخول / إنشاء حساب (أوفلاين) ==================== -->
+<section id="authScreen">
+<div class="auth-container">
+<h1 class="auth-title">منصة طلاب تانية بكالوريا</h1>
+<p class="auth-subtitle">منصة متابعة الأداء والاختبارات والجدول الدراسي — تعمل بدون إنترنت</p>
+
+<!-- إنشاء حساب على اليمين | تسجيل الدخول على الشمال -->
+<div class="auth-choice-row">
+<button type="button" id="btnShowSignup" class="auth-choice-btn active" onclick="switchAuthMode('signup')">
+إنشاء حساب
+</button>
+<button type="button" id="btnShowLogin" class="auth-choice-btn" onclick="switchAuthMode('login')">
+تسجيل الدخول
+</button>
+</div>
+
+<!-- نموذج إنشاء حساب — الصفحة الأولى -->
+<div id="signupStep1">
+<div class="form-group">
+<label for="studentFullName">1- اسم الطالب رباعي *</label>
+<input type="text" id="studentFullName" placeholder="اكتب اسم الطالب رباعيًا" required />
+</div>
+
+<div class="form-group">
+<label for="studentPhone">2- رقم موبايل الطالب *</label>
+<input type="tel" id="studentPhone" placeholder="مثال: 010xxxxxxxx" required />
+</div>
+
+<div class="form-group">
+<label for="guardianName">3- اسم ولي الأمر ثلاثي *</label>
+<input type="text" id="guardianName" placeholder="اكتب اسم ولي الأمر ثلاثيًا" required />
+</div>
+
+<div class="form-group">
+<label for="guardianPhone">4- رقم ولي الأمر *</label>
+<input type="tel" id="guardianPhone" placeholder="مثال: 011xxxxxxxx" required />
+</div>
+
+<div class="form-group">
+<label for="studentEmail">5- البريد الإلكتروني للطالب *</label>
+<input type="email" id="studentEmail" placeholder="example@email.com" required />
+</div>
+
+<div class="form-group">
+<label for="studentPassword">6- كلمة المرور *</label>
+<input type="password" id="studentPassword" placeholder="اختر كلمة مرور قوية" required />
+</div>
+
+<div class="form-group">
+<label for="studentGrade">7- الصف الدراسي (تانية بكالوريا)</label>
+<select id="studentGrade">
+<option value="تانية بكالوريا" selected>تانية بكالوريا</option>
+</select>
+</div>
+
+<div id="step1Msg" class="alert-box alert-danger hidden"></div>
+
+<button type="button" class="auth-submit-btn" onclick="goToSignupStep2()">
+التالي
+</button>
+</div>
+
+<!-- نموذج إنشاء حساب — الصفحة الثانية: مسارات تانية بكالوريا -->
+<div id="signupStep2" class="hidden">
+<h3>اختيار مسار ومواد تانية بكالوريا</h3>
+<p style="font-size: 0.9rem; margin-top: 0;">
+المواد الأساسية الثابتة لجميع المسارات: <strong>العربي، الإنجليزي، التاريخ</strong>.
+</p>
+
+<div class="form-group">
+<label for="bacTrack">اختر المسار الدراسي:</label>
+<select id="bacTrack" onchange="renderTrackSubjects()">
+<option value="مسار الطب وعلوم الحياة">مسار الطب وعلوم الحياة</option>
+<option value="مسار الهندسة وعلوم الحاسب">مسار الهندسة وعلوم الحاسب</option>
+<option value="مسار الفنون والأدب">مسار الفنون والأدب</option>
+<option value="مسار الإدارة والأعمال">مسار الإدارة والأعمال</option>
+</select>
+</div>
+
+<div id="trackSubjectChoices" class="track-card"></div>
+
+<div id="step2Msg" class="alert-box alert-danger hidden"></div>
+
+<div style="display: flex; gap: 10px;">
+<button type="button" class="auth-choice-btn" onclick="backToSignupStep1()">رجوع</button>
+<button type="button" class="auth-submit-btn" style="margin-top: 0;" onclick="completeSignup()">
+إتمام إنشاء الحساب
+</button>
+</div>
+</div>
+
+<!-- نموذج تسجيل الدخول: خانتان فقط -->
+<div id="loginForm" class="hidden">
+<div class="form-group">
+<label for="loginIdentifier">رقم الموبايل أو البريد الإلكتروني</label>
+<input type="text" id="loginIdentifier" placeholder="أدخل رقم الموبايل أو البريد الإلكتروني" />
+</div>
+
+<div class="form-group">
+<label for="loginPassword">كلمة السر</label>
+<input type="password" id="loginPassword" placeholder="أدخل كلمة السر" />
+</div>
+
+<div id="loginMsg" class="alert-box alert-danger hidden"></div>
+
+<button type="button" class="auth-submit-btn" onclick="handleLogin()">
+تسجيل الدخول
+</button>
+</div>
+</div>
+</section>
+
+<!-- ==================== التطبيق الرئيسي بعد الدخول ==================== -->
+<section id="mainApp">
+<header class="top-bar">
+<div>
+<strong>منصة تانية بكالوريا</strong>
+<div id="userHeaderInfo" class="top-bar-user"></div>
+</div>
+<button type="button" class="logout-btn" onclick="logoutUser()">تسجيل الخروج</button>
+</header>
+
+<!-- الأجزاء العلوية الثلاثة -->
+<nav class="sections-nav">
+<button type="button" id="tabSchedule" class="section-tab active" onclick="openSection('schedule')">
+1- جدولي
+</button>
+<button type="button" id="tabPerformance" class="section-tab" onclick="openSection('performance')">
+2- متابعة الأداء
+</button>
+<button type="button" id="tabExams" class="section-tab" onclick="openSection('exams')">
+3- الاختبارات
+</button>
+</nav>
+
+<div class="container">
+<!-- ==================== 1- جدولي ==================== -->
+<div id="sectionSchedule" class="panel active">
+<h2>حط جدولك الأسبوعي وخطة المذاكرة</h2>
+<p style="color: var(--muted); margin-top: 0;">
+سجّل مواعيد دروسك وحصص المذاكرة والتمارين على مدار الأسبوع، وسيتم حفظها تلقائياً على جهازك.
+</p>
+
+<div class="grid-2">
+<div class="form-group">
+<label>اليوم</label>
+<select id="schedDay" class="app-select">
+<option value="السبت">السبت</option>
+<option value="الأحد">الأحد</option>
+<option value="الإثنين">الإثنين</option>
+<option value="الثلاثاء">الثلاثاء</option>
+<option value="الأربعاء">الأربعاء</option>
+<option value="الخميس">الخميس</option>
+<option value="الجمعة">الجمعة</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>المادة / النشاط</label>
+<input type="text" id="schedSubject" class="app-input" placeholder="مثال: درس رياضة أو مذاكرة برمجة" />
+</div>
+
+<div class="form-group">
+<label>من الساعة</label>
+<input type="time" id="schedFrom" class="app-input" value="14:00" />
+</div>
+
+<div class="form-group">
+<label>إلى الساعة</label>
+<input type="time" id="schedTo" class="app-input" value="15:30" />
+</div>
+</div>
+
+<button type="button" class="btn-primary" onclick="addScheduleItem()">إضافة للجدول</button>
+
+<table>
+<thead>
+<tr>
+<th>اليوم</th>
+<th>المادة / النشاط</th>
+<th>الوقت</th>
+<th>إجراء</th>
+</tr>
+</thead>
+<tbody id="scheduleTableBody"></tbody>
+</table>
+
+<div class="alert-box alert-warn" style="margin-top: 16px;">
+💡 تحتاج أفكار لوقت الفراغ أو تنظيم أسبوعك بدون إنترنت؟ اضغط على الزر الأزرق في أسفل اليسار لفتح مساعد الذكاء الاصطناعي المحلي.
+</div>
+</div>
+
+<!-- ==================== 2- متابعة الأداء ==================== -->
+<div id="sectionPerformance" class="panel">
+<h2>متابعة الأداء والتقييم</h2>
+<p style="color: var(--muted); margin-top: 0;">
+يتم تسجيل نتائج اختباراتك تلقائياً أو يمكنك إضافة درجة سابقة لمتابعة مستواك (متفوق / يحتاج مراجعة).
+</p>
+
+<div class="grid-2">
+<div class="form-group">
+<label>المادة</label>
+<select id="perfSubject" class="app-select"></select>
+</div>
+<div class="form-group">
+<label>اسم الاختبار أو الدرس</label>
+<input type="text" id="perfExamName" class="app-input" placeholder="مثال: اختبار الدرس الأول" />
+</div>
+<div class="form-group">
+<label>الدرجة المحصلة</label>
+<input type="number" id="perfScore" class="app-input" min="0" placeholder="مثال: 18" />
+</div>
+<div class="form-group">
+<label>الدرجة الكلية</label>
+<input type="number" id="perfTotal" class="app-input" min="1" value="20" />
+</div>
+</div>
+
+<button type="button" class="btn-primary" onclick="addManualPerformance()">تسجيل النتيجة</button>
+
+<table>
+<thead>
+<tr>
+<th>المادة</th>
+<th>الاختبار / الدرس</th>
+<th>النتيجة</th>
+<th>النسبة</th>
+<th>التصنيف</th>
+</tr>
+</thead>
+<tbody id="performanceTableBody"></tbody>
+</table>
+</div>
+
+<!-- ==================== 3- الاختبارات ==================== -->
+<div id="sectionExams" class="panel">
+<h2>الاختبارات الأسبوعية والشهرية</h2>
+
+<div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+<button type="button" id="btnWeeklyMode" class="btn-primary" onclick="setExamPeriod('weekly')">
+الاختبارات الأسبوعية (الجمعة — 4 إجباري كحد أدنى)
+</button>
+<button type="button" id="btnMonthlyMode" class="btn-secondary" onclick="setExamPeriod('monthly')">
+الاختبارات الشهرية
+</button>
+</div>
+
+<div id="weeklyMandatoryStatus" class="alert-box alert-warn"></div>
+
+<div class="grid-2">
+<div class="form-group">
+<label>اختر المادة</label>
+<select id="examSubject" class="app-select" onchange="updateLessonSelectors()"></select>
+</div>
+
+<div class="form-group" id="englishTypeGroup">
+<label>نوع اختبار الإنجليزي</label>
+<select id="englishSkillType" class="app-select" onchange="updateLessonSelectors()">
+<option value="vocabulary">الكلمات (Vocabulary)</option>
+<option value="grammar">الجرامر (Grammar)</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>اختر الدرس بالترتيب</label>
+<select id="examLesson" class="app-select"></select>
+</div>
+
+<div class="form-group">
+<label>عدد الأسئلة (10 إلى 25)</label>
+<select id="examQuestionCount" class="app-select">
+<option value="10">10 أسئلة</option>
+<option value="15">15 سؤالاً</option>
+<option value="20">20 سؤالاً</option>
+<option value="25">25 سؤالاً</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>مدة الامتحان (30 إلى 60 دقيقة)</label>
+<select id="examDuration" class="app-select">
+<option value="30">30 دقيقة</option>
+<option value="40">40 دقيقة</option>
+<option value="50">50 دقيقة</option>
+<option value="60">60 دقيقة</option>
+</select>
+</div>
+</div>
+
+<button type="button" class="btn-primary" onclick="startSelectedExam()">بدء الاختبار الآن</button>
+
+<div id="activeExamArea" class="hidden" style="margin-top: 20px;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+<h3 id="examTitleDisplay" style="margin: 0;"></h3>
+<strong id="examTimerDisplay" style="color: var(--primary-dark);"></strong>
+</div>
+<div id="examQuestionsContainer" style="margin-top: 14px;"></div>
+<button type="button" class="btn-primary" onclick="submitExam()">تسليم الاختبار وحفظ النتيجة</button>
+</div>
+
+<div id="examResultBox" class="hidden alert-box alert-success" style="margin-top: 14px;"></div>
+</div>
+</div>
+</section>
+
+<!-- ==================== مساعد ذكاء اصطناعي محلي (أوفلاين) أسفل اليسار ==================== -->
+<button type="button" id="offlineAiFab" title="مساعد الذكاء الاصطناعي (بدون نت)" onclick="toggleAiModal()">
+AI
+</button>
+
+<div id="offlineAiModal">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong>🤖 مساعد خطتي الذكي (أوفلاين)</strong>
+<button type="button" class="btn-secondary" onclick="toggleAiModal()">✕</button>
+</div>
+<p style="font-size: 0.85rem; color: var(--muted); margin: 6px 0;">
+اسأل عن استغلال وقت الفراغ، رياضة مناسبة، ترشيح كتاب، أو تنظيم جدولك الأسبوعي:
+</p>
+<input type="text" id="aiPromptInput" class="app-input" placeholder="مثال: عندي ساعة فاضية أعمل إيه أو أقرأ كتاب إيه؟" />
+<div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
+<button type="button" class="btn-primary" onclick="runOfflineAi()">اسأل الآن</button>
+<button type="button" class="btn-secondary" onclick="quickAiTopic('sport')">رياضة لليوم</button>
+<button type="button" class="btn-secondary" onclick="quickAiTopic('book')">ترشيح كتاب</button>
+<button type="button" class="btn-secondary" onclick="quickAiTopic('free')">وقت الفراغ</button>
+</div>
+<div id="aiResponseBox" class="ai-output">
+أهلاً بك يا بطل! اكتب سؤالك أو اختر أحد الاقتراحات السريعة لأساعدك في خطتك الأسبوعية بدون إنترنت.
+</div>
+</div>
+
+<script>
+const STORAGE_USERS_KEY = "bac2_offline_users_v1";
+const STORAGE_SESSION_KEY = "bac2_offline_session_v1";
+
+let tempSignupData = {};
+let currentUser = null;
+let currentExamPeriod = "weekly";
+let activeExamQuestions = [];
+let activeExamMeta = null;
+let examCountdownInterval = null;
+
+// منهج ودروس تانية بكالوريا مرتبة حسب المواد
+const CURRICULUM_LESSONS = {
+"العربي": [
+"الدرس الأول: النصوص والقراءة والأدب (الجزء الأول)",
+"الدرس الثاني: البلاغة والنحو والتطبيقات",
+"الدرس الثالث: القراءة التحليلية والتعبير",
+"الدرس الرابع: مراجعة الوحدة الأولى وتطبيقات شاملة"
+ ],
+"الإنجليزي": {
+vocabulary: [
+"Lesson 1: Social Media and Self-Image (Unit 1)",
+"Lesson 2: Exploring Modern Lifestyles (Unit 1)",
+"Lesson 3: Whose Responsibility Is It? (Unit 1)",
+"Lesson 4: Understanding Mental Health (Unit 1)",
+"Lesson 1: Leisure Time (Unit 2)",
+"Lesson 2: Creative Arts as Leisure Activities (Unit 2)",
+"Lesson 3: Sport and Physical Activity as Leisure (Unit 3)",
+"Lesson 1: Sites of Memory (Unit 3)",
+"Lesson 2: The Museum as a Storyteller (Unit 3)",
+"Lesson 3: The Viral Past (Unit 3)",
+"Lesson 1: Food Waste (Unit 4)",
+"Lesson 2: Beyond the Brand (Unit 4)",
+"Lesson 3: Digital Consumption (Unit 4)",
+"Lesson 1: The Climate Crisis (Unit 5)",
+"Lesson 2: Renewable Energy (Unit 5)",
+"Lesson 3: Greening Projects in Egypt (Unit 5)"
+ ],
+grammar: [
+"Lesson 1: Clauses & Sentence Structures (Unit 1)",
+"Lesson 2: Conditionals & Modals Review (Unit 1 & 5)",
+"Lesson 3: Gerunds, Infinitives & Concession Connectors (Unit 2 & 3)",
+"Lesson 4: Passive, Tenses & Fronting Structures (Unit 4 & 5)"
+ ]
+},
+"التاريخ": [
+"الوحدة الأولى — الدرس الأول: بناء الدولة المصرية",
+"الوحدة الأولى — الدرس الثاني: مصر عبر العصور",
+"الوحدة الأولى — الدرس الثالث: المجتمع المصري الإسلامي",
+"الوحدة الأولى — الدرس الرابع: التطورات الحديثة وبناء الدولة",
+"الوحدة الثانية — الدرس الأول: الحملة الفرنسية ومحمد علي والتدخل الأوروبي",
+"الوحدة الثانية — الدرس الثاني: النهضة الفكرية والحركة الوطنية حتى ثورة 1919"
+ ],
+"البرمجة والذكاء الاصطناعي": [
+"الفصل 1 / الدرس 1: تطور تكنولوجيا المعلومات والتحول الاجتماعي",
+"الفصل 1 / الدرس 2: كيف يعمل الذكاء الاصطناعي",
+"الفصل 1 / الدرس 3: الذكاء الاصطناعي في الحياة اليومية والصناعة",
+"الفصل 1 / الدرس 4: القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي",
+"الفصل 2 / الدرس 1: تقنيات التشفير والمصادقة",
+"الفصل 3 / الدرس 1: البنية العامة لتطبيقات الويب"
+ ],
+"الفيزياء": [
+"الدرس الأول: الحركة الموجية والضوء",
+"الدرس الثاني: الديناميكا والحرارة",
+"الدرس الثالث: الكهرباء والمغناطيسية",
+"الدرس الرابع: تطبيقات عملية وحل مسائل"
+ ],
+"الرياضيات": [
+"الدرس الأول: الجبر والدوال والمتتابعات",
+"الدرس الثاني: حساب المثلثات والهندسة",
+"الدرس الثالث: التفاضل ومعدلات التغير",
+"الدرس الرابع: الإحصاء والاحتمالات"
+ ],
+"الكيمياء": [
+"الدرس الأول: التركيب الذري والروابط الكيميائية",
+"الدرس الثاني: العناصر والمركبات والتفاعلات",
+"الدرس الثالث: الكيمياء الحرارية والاتزان",
+"الدرس الرابع: تطبيقات صناعية وبيئية"
+ ],
+"الفنون": [
+"الدرس الأول: عناصر التكوين الفني والجماليات",
+"الدرس الثاني: المدارس الفنية وتاريخ الفن",
+"الدرس الثالث: التصميم الجرافيكي والوسائط البصرية"
+ ],
+"الأدب": [
+"الدرس الأول: المدارس الأدبية والاتجاهات الفنية",
+"الدرس الثاني: تحليل النصوص الشعرية والنثرية",
+"الدرس الثالث: النقد الأدبي وتذوق الأساليب"
+ ],
+"الاقتصاد": [
+"الدرس الأول: أساسيات الموارد والندرة والاختيار",
+"الدرس الثاني: العرض والطلب والأسواق",
+"الدرس الثالث: التنمية الاقتصادية والمالية العامة"
+ ],
+"الإدارة": [
+"الدرس الأول: مبادئ التخطيط والتنظيم الإداري",
+"الدرس الثاني: القيادة واتخاذ القرار وإدارة الموارد",
+"الدرس الثالث: إدارة المشروعات والجودة"
+ ]
+};
+
+function getUsers() {
+return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "[]");
+}
+
+function saveUsers(users) {
+localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+}
+
+function switchAuthMode(mode) {
+const btnSignup = document.getElementById("btnShowSignup");
+const btnLogin = document.getElementById("btnShowLogin");
+const signupStep1 = document.getElementById("signupStep1");
+const signupStep2 = document.getElementById("signupStep2");
+const loginForm = document.getElementById("loginForm");
+
+if (mode === "signup") {
+btnSignup.classList.add("active");
+btnLogin.classList.remove("active");
+signupStep1.classList.remove("hidden");
+signupStep2.classList.add("hidden");
+loginForm.classList.add("hidden");
+} else {
+btnLogin.classList.add("active");
+btnSignup.classList.remove("active");
+loginForm.classList.remove("hidden");
+signupStep1.classList.add("hidden");
+signupStep2.classList.add("hidden");
+}
+}
+
+function showMsg(elId, text) {
+const el = document.getElementById(elId);
+el.textContent = text;
+el.classList.remove("hidden");
+}
+
+function hideMsg(elId) {
+document.getElementById(elId).classList.add("hidden");
+}
+
+function goToSignupStep2() {
+hideMsg("step1Msg");
+const fullName = document.getElementById("studentFullName").value.trim();
+const studentPhone = document.getElementById("studentPhone").value.trim();
+const guardianName = document.getElementById("guardianName").value.trim();
+const guardianPhone = document.getElementById("guardianPhone").value.trim();
+const email = document.getElementById("studentEmail").value.trim();
+const password = document.getElementById("studentPassword").value;
+const grade = document.getElementById("studentGrade").value;
+
+const nameParts = fullName.split(/\s+/).filter(Boolean);
+if (nameParts.length < 4) {
+showMsg("step1Msg", "من فضلك أدخل اسم الطالب رباعيًا (4 أسماء على الأقل).");
+return;
+}
+
+const guardianParts = guardianName.split(/\s+/).filter(Boolean);
+if (guardianParts.length < 3) {
+showMsg("step1Msg", "من فضلك أدخل اسم ولي الأمر ثلاثيًا (3 أسماء على الأقل).");
+return;
+}
+
+if (!studentPhone || !guardianPhone || !email || !password) {
+showMsg("step1Msg", "من فضلك أكمل جميع البيانات المطلوبة في الصفحة الأولى.");
+return;
+}
+
+tempSignupData = {
+fullName,
+studentPhone,
+guardianName,
+guardianPhone,
+email,
+password,
+grade: "تانية بكالوريا"
+};
+
+document.getElementById("signupStep1").classList.add("hidden");
+document.getElementById("signupStep2").classList.remove("hidden");
+renderTrackSubjects();
+}
+
+function backToSignupStep1() {
+document.getElementById("signupStep2").classList.add("hidden");
+document.getElementById("signupStep1").classList.remove("hidden");
+}
+
+function renderTrackSubjects() {
+const track = document.getElementById("bacTrack").value;
+const box = document.getElementById("trackSubjectChoices");
+
+if (track === "مسار الطب وعلوم الحياة") {
+box.innerHTML = &lt;h4&gt;المواد الأساسية: العربي + الإنجليزي + التاريخ&lt;/h4&gt; &lt;p style="margin: 6px 0;"&gt;اختر مادة واحدة بين الفيزياء والرياضيات:&lt;/p&gt; &lt;div class="inline-options"&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الفيزياء" checked /&gt; الفيزياء&lt;/label&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الرياضيات" /&gt; الرياضيات&lt;/label&gt; &lt;/div&gt;;
+} else if (track === "مسار الهندسة وعلوم الحاسب") {
+box.innerHTML = &lt;h4&gt;المواد الأساسية: العربي + الإنجليزي + التاريخ&lt;/h4&gt; &lt;p style="margin: 6px 0;"&gt;اختر مادة واحدة بين البرمجة والذكاء الاصطناعي أو الكيمياء:&lt;/p&gt; &lt;div class="inline-options"&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="البرمجة والذكاء الاصطناعي" checked /&gt; البرمجة والذكاء الاصطناعي&lt;/label&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الكيمياء" /&gt; الكيمياء&lt;/label&gt; &lt;/div&gt;;
+} else if (track === "مسار الفنون والأدب") {
+box.innerHTML = &lt;h4&gt;المواد الأساسية: العربي + الإنجليزي + التاريخ&lt;/h4&gt; &lt;p style="margin: 6px 0;"&gt;مواد مسار الفنون والأدب (اختر مادة التخصص للمسار):&lt;/p&gt; &lt;div class="inline-options"&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الفنون" checked /&gt; الفنون&lt;/label&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الأدب" /&gt; الأدب&lt;/label&gt; &lt;/div&gt;;
+} else {
+box.innerHTML = &lt;h4&gt;المواد الأساسية: العربي + الإنجليزي + التاريخ&lt;/h4&gt; &lt;p style="margin: 6px 0;"&gt;مواد مسار الإدارة والأعمال (اختر مادة التخصص للمسار):&lt;/p&gt; &lt;div class="inline-options"&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الاقتصاد" checked /&gt; الاقتصاد&lt;/label&gt; &lt;label&gt;&lt;input type="radio" name="trackChoice" value="الإدارة" /&gt; الإدارة&lt;/label&gt; &lt;/div&gt;;
+}
+}
+
+function completeSignup() {
+hideMsg("step2Msg");
+const track = document.getElementById("bacTrack").value;
+const selectedRadio = document.querySelector('input[name="trackChoice"]:checked');
+if (!selectedRadio) {
+showMsg("step2Msg", "يرجى اختيار مادة المسار.");
+return;
+}
+
+const subjects = ["العربي", "الإنجليزي", "التاريخ", selectedRadio.value];
+const users = getUsers();
+
+const exists = users.some(
+(u) =>
+u.studentPhone === tempSignupData.studentPhone ||
+u.email.toLowerCase() === tempSignupData.email.toLowerCase()
+);
+
+if (exists) {
+showMsg("step2Msg", "يوجد حساب مسجل مسبقاً بنفس رقم الموبايل أو البريد الإلكتروني.");
+return;
+}
+
+const newUser = {
+...tempSignupData,
+track,
+subjects,
+schedule: [],
+performance: [],
+weeklyCompletedSubjects: []
+};
+
+users.push(newUser);
+saveUsers(users);
+loginSuccess(newUser);
+}
+
+function handleLogin() {
+hideMsg("loginMsg");
+const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+const password = document.getElementById("loginPassword").value;
+
+if (!identifier || !password) {
+showMsg("loginMsg", "يرجى إدخال رقم الموبايل أو البريد الإلكتروني وكلمة السر.");
+return;
+}
+
+const users = getUsers();
+const found = users.find(
+(u) =>
+(u.studentPhone === identifier || u.email.toLowerCase() === identifier) &&
+u.password === password
+);
+
+if (!found) {
+showMsg("loginMsg", "بيانات الدخول غير صحيحة.");
+return;
+}
+
+loginSuccess(found);
+}
+
+function loginSuccess(user) {
+currentUser = user;
+localStorage.setItem(STORAGE_SESSION_KEY, user.email);
+document.getElementById("authScreen").style.display = "none";
+document.getElementById("mainApp").style.display = "block";
+
+document.getElementById("userHeaderInfo").textContent =
+${user.fullName} — ${user.grade} (${user.track})`;
+
+populateStudentSubjects();
+renderSchedule();
+renderPerformance();
+updateWeeklyMandatoryBanner();
+updateLessonSelectors();
+openSection("schedule");
+}
+
+function logoutUser() {
+localStorage.removeItem(STORAGE_SESSION_KEY);
+currentUser = null;
+document.getElementById("mainApp").style.display = "none";
+document.getElementById("offlineAiFab").style.display = "none";
+document.getElementById("offlineAiModal").classList.remove("open");
+document.getElementById("authScreen").style.display = "flex";
+switchAuthMode("login");
+}
+
+function persistCurrentUser() {
+const users = getUsers();
+const idx = users.findIndex((u) => u.email === currentUser.email);
+if (idx !== -1) {
+users[idx] = currentUser;
+saveUsers(users);
+}
+}
+
+function openSection(sectionName) {
+const panels = {
+schedule: document.getElementById("sectionSchedule"),
+performance: document.getElementById("sectionPerformance"),
+exams: document.getElementById("sectionExams")
+};
+
+const tabs = {
+schedule: document.getElementById("tabSchedule"),
+performance: document.getElementById("tabPerformance"),
+exams: document.getElementById("tabExams")
+};
+
+Object.keys(panels).forEach((key) => {
+panels[key].classList.toggle("active", key === sectionName);
+tabs[key].classList.toggle("active", key === sectionName);
+});
+
+// زر الذكاء الاصطناعي الأزرق أسفل اليسار يظهر في خانة جدولي
+const aiFab = document.getElementById("offlineAiFab");
+if (sectionName === "schedule") {
+aiFab.style.display = "flex";
+} else {
+aiFab.style.display = "none";
+document.getElementById("offlineAiModal").classList.remove("open");
+}
+}
+
+// ==================== 1- جدولي ====================
+function addScheduleItem() {
+const day = document.getElementById("schedDay").value;
+const subject = document.getElementById("schedSubject").value.trim();
+const from = document.getElementById("schedFrom").value;
+const to = document.getElementById("schedTo").value;
+
+if (!subject) return;
+
+currentUser.schedule.push({
+id: Date.now(),
+day,
+subject,
+time: ``${from} إلى ${to}
+});
+
+persistCurrentUser();
+document.getElementById("schedSubject").value = "";
+renderSchedule();
+}
+
+function deleteScheduleItem(id) {
+currentUser.schedule = currentUser.schedule.filter((item) => item.id !== id);
+persistCurrentUser();
+renderSchedule();
+}
+
+function renderSchedule() {
+const tbody = document.getElementById("scheduleTableBody");
+if (!currentUser.schedule.length) {
+tbody.innerHTML = <tr&gt;&lt;td colspan="4" style="text-align:center; color: var(--muted);"&gt;لم تضف مواعيد في جدولك بعد.&lt;/td&gt;&lt;/tr>;
+return;
+}
+
+tbody.innerHTML = currentUser.schedule
+.map(
+(item) => &lt;tr&gt; &lt;td&gt;${item.day}</td>
+<td>{item.time}</td>
+<td><button type="button" class="btn-secondary" onclick="deleteScheduleItem(${item.id})"&gt;حذف&lt;/button&gt;&lt;/td&gt; &lt;/tr&gt;
+)
+.join("");
+}
+
+// مساعد الذكاء الاصطناعي المحلي (أوفلاين)
+function toggleAiModal() {
+document.getElementById("offlineAiModal").classList.toggle("open");
+}
+
+function quickAiTopic(topic) {
+const box = document.getElementById("aiResponseBox");
+if (topic === "sport") {
+box.innerHTML =
+"<strong>🏃‍♂️ اقتراح رياضي لليوم:</strong> 20 دقيقة جري خفيف أو مشي سريع + تمارين إطالة للظهر والرقبة بعد المذاكرة، مع شرب كوب ماء.";
+} else if (topic === "book") {
+box.innerHTML =
+"<strong>📚 ترشيح قراءة لوقت الفراغ:</strong> اقرأ 15 صفحة من كتاب خارجي في تخصصك أو رواية قصيرة هادفة قبل النوم لتعزيز التركيز وتقليل إجهاد العين.";
+} else {
+box.innerHTML =
+"<strong>⏳ استغلال وقت الفراغ:</strong> لو معاك 30–60 دقيقة فاضية: راجع بطاقات الكلمات أو القوانين لمدة 25 دقيقة ثم خذ راحة 10 دقائق بعيداً عن الشاشات.";
+}
+}
+
+function runOfflineAi() {
+const prompt = document.getElementById("aiPromptInput").value.trim();
+const box = document.getElementById("aiResponseBox");
+if (!prompt) {
+quickAiTopic("free");
+return;
+}
+
+const planCount = currentUser.schedule.length;
+if (prompt.includes("رياض") || prompt.includes("جسم")) {
+quickAiTopic("sport");
+} else if (prompt.includes("كتاب") || prompt.includes("أقرأ") || prompt.includes("اقرأ")) {
+quickAiTopic("book");
+} else {
+box.innerHTML = &lt;strong&gt;💡 خطة مقترحة بناءً على جدولك (${planCount} مواعيد مسجلة):</strong><br/>
+• خصص فترات المذاكرة الصعبة للتركيز العالي، واجعل فترات الفراغ بين المواعيد لمراجعة سريعة أو رياضة خفيفة.<br/>
+• لا تنسَ تخصيص وقت أسبوعي للحل والاختبارات لتثبيت المعلومة.
+`;
+}
+}
+
+// ==================== 2- متابعة الأداء ====================
+function populateStudentSubjects() {
+const perfSel = document.getElementById("perfSubject");
+const examSel = document.getElementById("examSubject");
+const opts = currentUser.subjects.map((s) => <option value="${s}">${s}&lt;/option>).join("");
+perfSel.innerHTML = opts;
+examSel.innerHTML = opts;
+}
+
+function addManualPerformance() {
+const subject = document.getElementById("perfSubject").value;
+const examName = document.getElementById("perfExamName").value.trim() || "اختبار تدريبي";
+const score = Number(document.getElementById("perfScore").value);
+const total = Number(document.getElementById("perfTotal").value);
+
+if (isNaN(score) || isNaN(total) || total <= 0 || score < 0 || score > total) return;
+
+currentUser.performance.push({
+subject,
+examName,
+score,
+total,
+date: new Date().toLocaleDateString("ar-EG")
+});
+
+persistCurrentUser();
+document.getElementById("perfExamName").value = "";
+document.getElementById("perfScore").value = "";
+renderPerformance();
+}
+
+function renderPerformance() {
+const tbody = document.getElementById("performanceTableBody");
+if (!currentUser.performance.length) {
+tbody.innerHTML = <tr&gt;&lt;td colspan="5" style="text-align:center; color: var(--muted);"&gt;لا توجد نتائج مسجلة حتى الآن.&lt;/td&gt;&lt;/tr>;
+return;
+}
+
+tbody.innerHTML = currentUser.performance
+.map((row) => {
+const pct = Math.round((row.score / row.total) * 100);
+const isTop = pct >= 85;
+const badge = isTop
+? <span class="badge-top"&gt;متفوق&lt;/span>
+: <span class="badge-review"&gt;يحتاج مراجعة&lt;/span>;
+
+return &lt;tr&gt; &lt;td&gt;${row.subject}</td>
+<td>${row.examName}&lt;/td&gt; &lt;td&gt;${row.score} / ${row.total}&lt;/td&gt; &lt;td&gt;${pct}%</td>
+<td>${badge}&lt;/td&gt; &lt;/tr&gt;;
+})
+.join("");
+}
+
+// ==================== 3- الاختبارات ====================
+function setExamPeriod(period) {
+currentExamPeriod = period;
+document.getElementById("btnWeeklyMode").className =
+period === "weekly" ? "btn-primary" : "btn-secondary";
+document.getElementById("btnMonthlyMode").className =
+period === "monthly" ? "btn-primary" : "btn-secondary";
+updateWeeklyMandatoryBanner();
+}
+
+function updateWeeklyMandatoryBanner() {
+const banner = document.getElementById("weeklyMandatoryStatus");
+const doneCount = currentUser.weeklyCompletedSubjects.length;
+const requiredMin = 4;
+
+if (currentExamPeriod === "weekly") {
+if (doneCount < requiredMin) {
+banner.className = "alert-box alert-danger";
+banner.textContent = ⚠️ الاختبارات الأسبوعية: تم إنجاز ${doneCount} من أصل ${requiredMin} اختبارات إجبارية على الأقل في موادك الأربع (متاح حتى 10 اختيارات).;
+} else {
+banner.className = "alert-box alert-success";
+banner.textContent = ✅ ممتاز! أتممت الحد الأدنى الإجباري (${doneCount} اختبارات أسبوعية)، ويمكنك إضافة اختبارات إضافية حتى 10 اختيارات.`;
+}
+} else {
+banner.className = "alert-box alert-warn";
+banner.textContent = "📅 الاختبارات الشهرية: قياس شامل لمستواك في مواد تانية بكالوريا.";
+}
+}
+
+function updateLessonSelectors() {
+const subject = document.getElementById("examSubject").value;
+const engGroup = document.getElementById("englishTypeGroup");
+const lessonSel = document.getElementById("examLesson");
+
+if (subject === "الإنجليزي") {
+engGroup.classList.remove("hidden");
+const skill = document.getElementById("englishSkillType").value;
+const list = CURRICULUM_LESSONS["الإنجليزي"][skill];
+lessonSel.innerHTML = list.map((l) => <option value="${l}">latex
+{l}&lt;/option>`).join(""); } else { engGroup.classList.add("hidden"); const list = CURRICULUM_LESSONS[subject] || ["الدرس الأول"]; lessonSel.innerHTML = list.map((l) =&gt; `<option value="
+
+{l}">${l}&lt;/option>).join("");
+}
+}
+
+function startSelectedExam() {
+const subject = document.getElementById("examSubject").value;
+const lesson = document.getElementById("examLesson").value;
+const count = Number(document.getElementById("examQuestionCount").value);
+const durationMin = Number(document.getElementById("examDuration").value);
+const skill = subject === "الإنجليزي" ? document.getElementById("englishSkillType").value : "general";
+
+activeExamMeta = { subject, lesson, count, durationMin, skill };
+activeExamQuestions = [];
+
+for (let i = 1; i <= count; i++) {
+activeExamQuestions.push({
+id: i,
+text: سؤال (${i}) — {lesson}): اختر الإجابة الأدق وفق منهج تانية بكالوريا:`,
+options: [
+"الاختيار الأول (صحيح علمياً ومنهجياً)",
+"الاختيار الثاني",
+"الاختيار الثالث",
+"الاختيار الرابع"
+ ],
+correctIndex: 0
+});
+}
+
+document.getElementById("examResultBox").classList.add("hidden");
+document.getElementById("activeExamArea").classList.remove("hidden");
+document.getElementById("examTitleDisplay").textContent =
+${subject} — ${lesson} (${count} أسئلة)`;
+
+const qContainer = document.getElementById("examQuestionsContainer");
+qContainer.innerHTML = activeExamQuestions
+.map(
+(q) => &lt;div class="question-card"&gt; &lt;div&gt;&lt;strong&gt;${q.text}</strong></div>
+latex
+{q.options .map( (opt, idx) =&gt; ` &lt;label&gt; &lt;input type="radio" name="q_
+
+{q.id}" value="{opt}
+</label>
+) .join("")} &lt;/div&gt;
+)
+.join("");
+
+clearInterval(examCountdownInterval);
+let remainingSec = durationMin * 60;
+const timerEl = document.getElementById("examTimerDisplay");
+
+const updateTimerText = () => {
+const mins = Math.floor(remainingSec / 60);
+const secs = remainingSec % 60;
+timerEl.textContent = الوقت المتبقي: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")};
+};
+
+updateTimerText();
+examCountdownInterval = setInterval(() => {
+remainingSec--;
+if (remainingSec <= 0) {
+clearInterval(examCountdownInterval);
+submitExam();
+} else {
+updateTimerText();
+}
+}, 1000);
+}
+
+function submitExam() {
+clearInterval(examCountdownInterval);
+let correct = 0;
+
+activeExamQuestions.forEach((q) => {
+const chosen = document.querySelector(input[name="q_${q.id}"]:checked`);
+if (chosen && Number(chosen.value) === q.correctIndex) {
+correct++;
+}
+});
+
+const total = activeExamQuestions.length;
+const pct = Math.round((correct / total) * 100);
+const statusLabel = pct >= 85 ? "متفوق" : "يحتاج مراجعة";
+
+currentUser.performance.push({
+subject: activeExamMeta.subject,
+examName: ``${currentExamPeriod === "weekly" ? "أسبوعي" : "شهري"} — ${activeExamMeta.lesson},
+score: correct,
+total,
+date: new Date().toLocaleDateString("ar-EG")
+});
+
+if (currentExamPeriod === "weekly" && currentUser.weeklyCompletedSubjects.length < 10) {
+currentUser.weeklyCompletedSubjects.push(``${activeExamMeta.subject}-${Date.now()});
+}
+
+persistCurrentUser();
+renderPerformance();
+updateWeeklyMandatoryBanner();
+
+document.getElementById("activeExamArea").classList.add("hidden");
+const resBox = document.getElementById("examResultBox");
+resBox.classList.remove("hidden");
+resBox.innerHTML = تم تسليم الاختبار! درجتك: &lt;strong&gt;${correct} من {pct}%)</strong> — التصنيف: <strong>${statusLabel}</strong>. تم حفظ النتيجة في قسم <strong>متابعة الأداء</strong>.
+`;
+}
+
+// استرجاع الجلسة المحفوظة محلياً إن وجدت
+window.addEventListener("DOMContentLoaded", () => {
+const savedEmail = localStorage.getItem(STORAGE_SESSION_KEY);
+if (savedEmail) {
+const users = getUsers();
+const found = users.find((u) => u.email === savedEmail);
+if (found) {
+loginSuccess(found);
+}
+}
+});
+</script>
+</body>
+</html>
