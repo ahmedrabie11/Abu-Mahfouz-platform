@@ -1,17 +1,738 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصة أبو محفوظ | تانية بكالوريا</title>
-<meta name="description" content="منصة أبو محفوظ لطلاب تانية بكالوريا: جدول مذاكرة، متابعة الأداء، واختبارات حسب الدروس.">
-<meta name="theme-color" content="#123a74">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="منصة أبو محفوظ التعليمية لطلاب الصف الثاني الثانوي - نظام البكالوريا المصرية" />
+<title>منصة أبو محفوظ | ثانية بكالوريا</title>
 <style>
-:root{--navy:#123a74;--blue:#2875df;--light:#edf4ff;--ink:#14243b;--muted:#66748a;--line:#e3eaf3}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7f9fc;color:var(--ink)}header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1080px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:bold;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-size:20px}.navlinks{display:flex;gap:18px;color:var(--muted);font-size:14px}.wrap{max-width:1080px;margin:auto;padding:32px 20px}.hero{background:linear-gradient(135deg,#123a74,#2875df);border-radius:26px;color:white;padding:44px 36px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 16px}.hero p{font-size:17px;line-height:1.9;color:#e8f1ff;margin:0 0 22px}.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:bold;cursor:pointer;font-size:15px}.primary{background:white;color:var(--navy)}.secondary{background:var(--blue);color:white}.hero-card{background:#ffffff18;border:1px solid #ffffff30;border-radius:20px;padding:22px}.hero-card h3{margin:0 0 12px}.hero-card div{background:#ffffff18;border-radius:12px;padding:12px;margin:9px 0}.section-title{margin:34px 0 16px;font-size:23px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.card .emoji{font-size:28px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);line-height:1.7;margin:0}.note{margin-top:24px;background:#fff;border:1px dashed #b8c9df;border-radius:14px;padding:15px;color:#50627b;font-size:13px;line-height:1.7}.modal-bg{display:none;position:fixed;inset:0;background:#0b193c88;z-index:10;align-items:center;justify-content:center;padding:16px}.modal{background:white;border-radius:20px;width:min(440px,100%);padding:24px;max-height:90vh;overflow:auto}.modal h2{margin-top:0}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;background:#f0f4fa;color:#243955}.tabs button.active{background:var(--navy);color:white}label{display:block;font-size:14px;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #d6e0ec;border-radius:10px;font:inherit}form .btn{width:100%;margin-top:16px}.close{float:left;background:#edf2f8;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}.feedback{font-size:13px;color:#a13b3b;line-height:1.7;margin-top:10px}.footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:28px 22px}.cards{grid-template-columns:1fr}.navlinks{display:none}.wrap{padding:22px 14px}}
-</style></head>
+:root {
+--primary: #1d4ed8;
+--primary-dark: #1e3a8a;
+--primary-light: #eff6ff;
+--secondary: #0f172a;
+--accent: #0ea5e9;
+--success: #16a34a;
+--warning: #d97706;
+--danger: #dc2626;
+--bg: #f8fafc;
+--card: #ffffff;
+--border: #e2e8f0;
+--text: #1e293b;
+--muted: #64748b;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+body {
+background-color: var(--bg);
+color: var(--text);
+min-height: 100vh;
+line-height: 1.6;
+}
+
+/* شاشة الدخول البيضاء بالكامل */
+.auth-wrapper {
+min-height: 100vh;
+background: #ffffff;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.auth-card {
+width: 100%;
+max-width: 480px;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 18px;
+padding: 28px 24px;
+box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.brand-header {
+text-align: center;
+margin-bottom: 24px;
+}
+
+.brand-badge {
+display: inline-block;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+font-size: 13px;
+padding: 4px 12px;
+border-radius: 999px;
+margin-bottom: 8px;
+}
+
+.brand-header h1 {
+font-size: 28px;
+color: var(--primary-dark);
+font-weight: 800;
+}
+
+.brand-header p {
+color: var(--muted);
+font-size: 14px;
+margin-top: 4px;
+}
+
+/* أزرار التبديل: إنشاء حساب على اليمين، تسجيل الدخول على الشمال */
+.auth-tabs {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 20px;
+background: #f1f5f9;
+padding: 6px;
+border-radius: 12px;
+}
+
+.auth-tab-btn {
+border: none;
+background: transparent;
+padding: 10px;
+border-radius: 9px;
+font-size: 15px;
+font-weight: 700;
+color: var(--muted);
+cursor: pointer;
+transition: 0.2s;
+}
+
+.auth-tab-btn.active {
+background: #ffffff;
+color: var(--primary);
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+margin-bottom: 14px;
+}
+
+.form-group label {
+display: block;
+font-size: 14px;
+font-weight: 600;
+margin-bottom: 6px;
+color: var(--text);
+}
+
+.form-control {
+width: 100%;
+padding: 11px 14px;
+border: 1px solid #cbd5e1;
+border-radius: 10px;
+font-size: 15px;
+background: #ffffff;
+color: var(--text);
+outline: none;
+transition: border-color 0.2s;
+}
+
+.form-control:focus {
+border-color: var(--primary);
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+width: 100%;
+padding: 12px 16px;
+border: none;
+border-radius: 10px;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.btn-primary {
+background: var(--primary);
+color: #ffffff;
+}
+
+.btn-primary:hover {
+background: var(--primary-dark);
+}
+
+.btn-outline {
+background: #ffffff;
+color: var(--primary);
+border: 1.5px solid var(--primary);
+margin-top: 10px;
+}
+
+.btn-outline:hover {
+background: var(--primary-light);
+}
+
+.btn-sm {
+width: auto;
+padding: 8px 14px;
+font-size: 13px;
+}
+
+.track-card {
+border: 1.5px solid var(--border);
+border-radius: 12px;
+padding: 12px 14px;
+margin-bottom: 10px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.track-card.selected {
+border-color: var(--primary);
+background: var(--primary-light);
+}
+
+.track-card h4 {
+font-size: 15px;
+color: var(--primary-dark);
+}
+
+.track-card p {
+font-size: 13px;
+color: var(--muted);
+margin-top: 2px;
+}
+
+.alert-msg {
+padding: 10px 12px;
+border-radius: 10px;
+font-size: 13px;
+margin-bottom: 14px;
+display: none;
+}
+
+.alert-error {
+background: #fef2f2;
+color: var(--danger);
+border: 1px solid #fecaca;
+}
+
+/* التطبيق الرئيسي */
+.app-container {
+display: none;
+padding-bottom: 90px;
+}
+
+.topbar {
+background: #ffffff;
+border-bottom: 1px solid var(--border);
+padding: 14px 20px;
+position: sticky;
+top: 0;
+z-index: 50;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.topbar-title h2 {
+font-size: 20px;
+color: var(--primary-dark);
+font-weight: 800;
+}
+
+.topbar-title span {
+font-size: 12px;
+color: var(--muted);
+display: block;
+}
+
+.nav-tabs {
+display: flex;
+gap: 8px;
+padding: 14px 20px 0;
+max-width: 1000px;
+margin: 0 auto;
+overflow-x: auto;
+}
+
+.nav-btn {
+background: #ffffff;
+border: 1px solid var(--border);
+padding: 10px 18px;
+border-radius: 12px;
+font-size: 14px;
+font-weight: 700;
+color: var(--muted);
+cursor: pointer;
+white-space: nowrap;
+transition: 0.2s;
+}
+
+.nav-btn.active {
+background: var(--primary);
+color: #ffffff;
+border-color: var(--primary);
+}
+
+.main-content {
+max-width: 1000px;
+margin: 16px auto;
+padding: 0 20px;
+}
+
+.section-panel {
+display: none;
+}
+
+.section-panel.active {
+display: block;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 18px;
+margin-bottom: 16px;
+box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.card-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 14px;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.card-header h3 {
+font-size: 17px;
+color: var(--secondary);
+}
+
+/* الجدول الأسبوعي */
+.day-pills {
+display: flex;
+gap: 6px;
+overflow-x: auto;
+padding-bottom: 8px;
+margin-bottom: 14px;
+}
+
+.day-pill {
+padding: 8px 14px;
+border-radius: 999px;
+border: 1px solid var(--border);
+background: #f8fafc;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+}
+
+.day-pill.active {
+background: var(--primary);
+color: #ffffff;
+border-color: var(--primary);
+}
+
+.schedule-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 12px;
+border: 1px solid var(--border);
+border-radius: 12px;
+margin-bottom: 8px;
+background: #f8fafc;
+}
+
+.schedule-item-info strong {
+display: block;
+font-size: 15px;
+color: var(--secondary);
+}
+
+.schedule-item-info span {
+font-size: 13px;
+color: var(--muted);
+}
+
+/* متابعة الأداء */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+gap: 12px;
+margin-bottom: 16px;
+}
+
+.stat-box {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 16px;
+text-align: center;
+}
+
+.stat-box .value {
+font-size: 24px;
+font-weight: 800;
+color: var(--primary);
+margin-top: 4px;
+}
+
+.stat-box .label {
+font-size: 13px;
+color: var(--muted);
+}
+
+/* الاختبارات */
+.quiz-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 12px;
+}
+
+.subject-box {
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 16px;
+background: #ffffff;
+transition: 0.2s;
+}
+
+.subject-box:hover {
+border-color: var(--primary);
+}
+
+.subject-box h4 {
+font-size: 16px;
+color: var(--primary-dark);
+margin-bottom: 6px;
+}
+
+.lesson-check {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 10px 12px;
+border: 1px solid var(--border);
+border-radius: 10px;
+margin-bottom: 8px;
+cursor: pointer;
+}
+
+.option-btn {
+display: block;
+width: 100%;
+text-align: right;
+padding: 12px 14px;
+border: 1.5px solid var(--border);
+border-radius: 10px;
+background: #ffffff;
+margin-bottom: 8px;
+font-size: 15px;
+cursor: pointer;
+transition: 0.15s;
+}
+
+.option-btn.selected {
+border-color: var(--primary);
+background: var(--primary-light);
+font-weight: 700;
+}
+
+/* المساعد الذكي العائم */
+.coach-fab {
+position: fixed;
+bottom: 20px;
+left: 20px;
+background: var(--primary);
+color: #ffffff;
+border: none;
+border-radius: 999px;
+padding: 12px 18px;
+font-size: 14px;
+font-weight: 700;
+box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+cursor: pointer;
+z-index: 100;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(15, 23, 42, 0.5);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 200;
+}
+
+.modal-box {
+background: #ffffff;
+border-radius: 16px;
+max-width: 500px;
+width: 100%;
+padding: 20px;
+max-height: 85vh;
+overflow-y: auto;
+}
+
+.hidden {
+display: none !important;
+}
+</style>
+</head>
 <body>
-<header><div class="nav"><div class="brand"><span class="logo">أم</span> منصة أبو محفوظ</div><div class="navlinks"><span>جدولي</span><span>متابعة الأداء</span><span>الاختبارات</span></div><button class="btn secondary" onclick="openModal()">دخول / إنشاء حساب</button></div></header>
-<main class="wrap"><section class="hero"><div><h1>خطّط لمذاكرتك.<br>تابع تقدّمك. وخلّي هدفك واضح.</h1><p>منصة تعليمية مخصصة لطلاب تانية بكالوريا، تجمع جدولك ومتابعة مستواك والاختبارات حسب الدروس في مكان واحد.</p><button class="btn primary" onclick="openModal()">ابدأ الآن</button></div><div class="hero-card"><h3>أقسام المنصة</h3><div>📅 جدولي الأسبوعي</div><div>📈 متابعة الأداء</div><div>📝 اختبارات حسب المادة والدرس</div></div></section>
-<h2 class="section-title">كل اللي تحتاجه في مكان واحد</h2><section class="cards"><article class="card"><div class="emoji">📅</div><h3>جدولي</h3><p>نظّم حصصك ومذاكرتك، واعرف وقتك المتاح خلال الأسبوع.</p></article><article class="card"><div class="emoji">📊</div><h3>متابعة الأداء</h3><p>تابع نتائج اختباراتك وسجّل تقدّمك لتعرف الدروس التي تحتاج مراجعة.</p></article><article class="card"><div class="emoji">🧠</div><h3>الاختبارات</h3><p>اختر المادة والدرس ونوع الأسئلة وعددها ومدة الاختبار.</p></article></section><div class="note">نسخة تأسيسية للواجهة. إنشاء الحساب وتخزين البيانات بشكل آمن سيتم تفعيله بعد ربط قاعدة البيانات والاستضافة. لا تدخل بيانات شخصية في هذه النسخة التجريبية.</div></main><footer class="footer">منصة أبو محفوظ · تانية بكالوريا</footer>
-<div class="modal-bg" id="bg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2>أهلاً بك في منصة أبو محفوظ</h2><div class="tabs"><button class="btn active" id="loginTab" onclick="showLogin()">تسجيل الدخول</button><button class="btn" id="signupTab" onclick="showSignup()">إنشاء حساب</button></div><form id="loginForm"><label>رقم الموبايل أو البريد الإلكتروني</label><input placeholder="بيانات الدخول" autocomplete="username"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn secondary" type="button" onclick="demoMsg()">دخول (سيُفعّل بعد الربط)</button></form><form id="signupForm" style="display:none"><label>اسم الطالب رباعي</label><input placeholder="الاسم رباعي"><label>رقم موبايل الطالب</label><input type="tel" placeholder="رقم الطالب"><label>اسم ولي الأمر ثلاثي</label><input placeholder="اسم ولي الأمر"><label>رقم ولي الأمر</label><input type="tel" placeholder="رقم ولي الأمر"><label>البريد الإلكتروني للطالب</label><input type="email" placeholder="البريد الإلكتروني"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور"><label>السنة الدراسية</label><input value="تانية بكالوريا" disabled><button class="btn secondary" type="button" onclick="demoMsg()">التالي (سيُفعّل بعد الربط)</button></form><div id="msg" class="feedback"></div></div></div>
-<script>function openModal(){document.getElementById('bg').style.display='flex';showLogin()}function closeModal(){document.getElementById('bg').style.display='none'}function showLogin(){document.getElementById('loginForm').style.display='block';document.getElementById('signupForm').style.display='none';document.getElementById('loginTab').classList.add('active');document.getElementById('signupTab').classList.remove('active');document.getElementById('msg').textContent=''}function showSignup(){document.getElementById('loginForm').style.display='none';document.getElementById('signupForm').style.display='block';document.getElementById('signupTab').classList.add('active');document.getElementById('loginTab').classList.remove('active');document.getElementById('msg').textContent=''}function demoMsg(){document.getElementById('msg').textContent='التسجيل الحقيقي وحفظ الحسابات سيتم تشغيلهما بعد ربط قاعدة البيانات ونشر الموقع.'}</script>
-</body></html>
+
+<!-- واجهة التسجيل والدخول -->
+<div id="authSection" class="auth-wrapper">
+<div class="auth-card">
+<div class="brand-header">
+<span class="brand-badge">البكالوريا المصرية • الصف الثاني الثانوي</span>
+<h1>منصة أبو محفوظ</h1>
+<p>منظومتك الذكية للمذاكرة، الجدول الأسبوعي، والاختبارات المنهجية</p>
+</div>
+
+<!-- إنشاء حساب على اليمين وتسجيل الدخول على الشمال -->
+<div class="auth-tabs">
+<button id="tabRegisterBtn" class="auth-tab-btn active" onclick="switchAuthTab('register')">إنشاء حساب</button>
+<button id="tabLoginBtn" class="auth-tab-btn" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+</div>
+
+<div id="authError" class="alert-msg alert-error"></div>
+
+<!-- نموذج إنشاء حساب (خطوتين) -->
+<div id="registerForm">
+<div id="regStep1">
+<div class="form-group">
+<label>اسم الطالب بالكامل</label>
+<input type="text" id="regName" class="form-control" placeholder="مثال: أحمد محمد محمود" />
+</div>
+<div class="form-group">
+<label>البريد الإلكتروني أو رقم الهاتف</label>
+<input type="text" id="regIdentifier" class="form-control" placeholder="أدخل بريدك أو رقم هاتفك" />
+</div>
+<div class="form-group">
+<label>كلمة المرور</label>
+<input type="password" id="regPassword" class="form-control" placeholder="اختر كلمة مرور قوية" />
+</div>
+<button class="btn btn-primary" onclick="goToStep2()">التالي: اختيار المسار التعليمي ←</button>
+</div>
+
+<div id="regStep2" class="hidden">
+<label style="display:block;font-weight:700;margin-bottom:8px;">اختر مسارك في ثانية بكالوريا:</label>
+<div id="tracksList"></div>
+<div style="display:flex;gap:8px;margin-top:12px;">
+<button class="btn btn-outline" style="margin-top:0;width:35%;" onclick="backToStep1()">→ رجوع</button>
+<button class="btn btn-primary" style="width:65%;" onclick="completeRegistration()">إتمام التسجيل والدخول ✓</button>
+</div>
+</div>
+</div>
+
+<!-- نموذج تسجيل الدخول -->
+<div id="loginForm" class="hidden">
+<div class="form-group">
+<label>البريد الإلكتروني أو رقم الهاتف</label>
+<input type="text" id="loginIdentifier" class="form-control" placeholder="أدخل بيانات الدخول" />
+</div>
+<div class="form-group">
+<label>كلمة المرور</label>
+<input type="password" id="loginPassword" class="form-control" placeholder="••••••••" />
+</div>
+<button class="btn btn-primary" onclick="handleLogin()">تسجيل الدخول</button>
+</div>
+
+<button class="btn btn-outline" onclick="loginDemo()">الدخول بحساب تجريبي سريع ⚡</button>
+</div>
+</div>
+
+<!-- التطبيق الرئيسي -->
+<div id="appSection" class="app-container">
+<header class="topbar">
+<div class="topbar-title">
+<h2>منصة أبو محفوظ</h2>
+<span id="studentInfoBadge">مرحباً بك</span>
+</div>
+<button class="btn btn-outline btn-sm" style="margin-top:0;" onclick="logout()">تسجيل خروج</button>
+</header>
+
+<nav class="nav-tabs">
+<button class="nav-btn active" onclick="switchSection('schedule', this)">📅 جدولي الأسبوعي</button>
+<button class="nav-btn" onclick="switchSection('exams', this)">📝 الاختبارات</button>
+<button class="nav-btn" onclick="switchSection('performance', this)">📊 متابعة الأداء</button>
+</nav>
+
+<main class="main-content">
+<!-- قسم جدولي -->
+<section id="sec-schedule" class="section-panel active">
+<div class="card">
+<div class="card-header">
+<h3>الجدول الأسبوعي المنظم</h3>
+</div>
+<div class="day-pills" id="dayPills"></div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;">
+<input type="text" id="taskSubject" class="form-control" placeholder="المادة / النشاط (مثال: برمجة)" />
+<input type="text" id="taskTime" class="form-control" placeholder="الوقت (مثال: 7:00 م - 10:30 م)" />
+<button class="btn btn-primary btn-sm" onclick="addScheduleTask()">+ إضافة</button>
+</div>
+
+<div id="scheduleList"></div>
+</div>
+</section>
+
+<!-- قسم الاختبارات -->
+<section id="sec-exams" class="section-panel">
+<div id="examSelectionView">
+<div class="card">
+<div class="card-header">
+<h3>اختر نوع الاختبار والمادة</h3>
+</div>
+<div class="form-group">
+<label>نظام الاختبار:</label>
+<select id="examMode" class="form-control" onchange="renderSubjectsGrid()">
+<option value="weekly">اختبار أسبوعي (امتحان الجمعة: اختر من 4 إلى 10 دروس)</option>
+<option value="monthly">اختبار شهري شامل</option>
+</select>
+</div>
+<div class="quiz-grid" id="subjectsGrid"></div>
+</div>
+
+<div id="lessonSelectorCard" class="card hidden">
+<div class="card-header">
+<h3 id="selectedSubjectTitle">اختر الدروس</h3>
+<button class="btn btn-outline btn-sm" style="margin-top:0;" onclick="closeLessonSelector()">إغلاق</button>
+</div>
+<p id="lessonRuleHint" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></p>
+<div id="lessonsChecklist"></div>
+<button class="btn btn-primary" style="margin-top:10px;" onclick="startExam()">بدء الاختبار الآن 🚀</button>
+</div>
+</div>
+
+<div id="activeExamView" class="card hidden">
+<div class="card-header">
+<h3 id="examHeaderTitle">الاختبار</h3>
+<span id="examTimer" style="font-weight:800;color:var(--danger);font-size:16px;">15:00</span>
+</div>
+<div id="questionsContainer"></div>
+<button class="btn btn-primary" onclick="submitExam()">إنهاء وتسليم الإجابات ✓</button>
+</div>
+
+<div id="examResultView" class="card hidden">
+<h3 style="margin-bottom:10px;">نتيجة الاختبار</h3>
+<div id="examResultSummary" style="margin-bottom:14px;"></div>
+<button class="btn btn-primary" onclick="resetExamViews()">العودة لقائمة الاختبارات</button>
+</div>
+</section>
+
+<!-- قسم متابعة الأداء -->
+<section id="sec-performance" class="section-panel">
+<div class="stats-grid">
+<div class="stat-box">
+<div class="label">التقييم العام</div>
+<div class="value" id="overallLevel">جيد جداً 💪</div>
+</div>
+<div class="stat-box">
+<div class="label">متوسط الدرجات</div>
+<div class="value" id="avgScore">0%</div>
+</div>
+<div class="stat-box">
+<div class="label">عدد الاختبارات المكتملة</div>
+<div class="value" id="totalExamsCount">0</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h3>دروس تحتاج إلى مراجعة</h3>
+</div>
+<div id="weakLessonsList" style="font-size:14px;color:var(--muted);">لم يتم تسجيل دروس ضعيفة بعد.</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h3>سجل الاختبارات السابقة</h3>
+</div>
+<div id="examHistoryList" style="font-size:14px;color:var(--muted);">لا توجد اختبارات مسجلة حتى الآن.</div>
+</div>
+</section>
+</main>
+
+<!-- زر المساعد الذكي -->
+<button class="coach-fab" onclick="openCoachModal()">🤖 المساعد الذكي</button>
+</div>
+
+<!-- نافذة المساعد الذكي -->
+<div id="coachModal" class="modal-backdrop" onclick="if(event.target===this) closeCoachModal()">
+<div class="modal-box">
+<div class="card-header">
+<h3>🤖 المساعد الذكي (بدون إنترنت)</h3>
+<button class="btn btn-outline btn-sm" style="margin-top:0;" onclick="closeCoachModal()">إغلاق</button>
+</div>
+<div id="coachAdviceContent" style="font-size:14px;line-height:1.8;"></div>
+</div>
+</div>
+
+<script>
+const TRACKS = [
+{
+id: "eng_cs",
+name: "مسار الهندسة وعلوم الحاسب",
+desc: "عربي • إنجليزي • تاريخ • البرمجة والذكاء الاصطناعي • رياضيات",
+subjects: ["اللغة العربية", "اللغة الإنجليزية (Grammar)", "اللغة الإنجليزية (Vocabulary)", "التاريخ", "البرمجة والذكاء الاصطناعي"]
+},
+{
+id: "med_life",
+name: "مسار الطب وعلوم الحياة",
+desc: "عربي • إنجليزي • تاريخ • أحياء • كيمياء",
+subjects: ["اللغة العربية", "اللغة الإنجليزية (Grammar)", "اللغة الإنجليزية (Vocabulary)", "التاريخ", "الأحياء والكيمياء"]
+},
+{
+id: "business",
+name: "مسار الأعمال والاقتصاد",
+desc: "عربي • إنجليزي • تاريخ • اقتصاد وإدارة • إحصاء",
+subjects: ["اللغة العربية", "اللغة الإنجليزية (Grammar)", "اللغة الإنجليزية (Vocabulary)", "التاريخ", "الاقتصاد والإحصاء"]
+},
+{
+id: "arts_human",
+name: "مسار الآداب والفنون",
+desc: "عربي • إنجليزي • تاريخ • جغرافيا • علم نفس",
+subjects: ["اللغة العربية", "اللغة الإنجليزية (Grammar)", "اللغة الإنجليزية (Vocabulary)", "التاريخ", "الجغرافيا وعلم النفس"]
+}
+];
+
+const LESSONS_BANK = {
+"اللغة العربية": [
+"الدرس 1: إعمال اسم الفاعل",
+"الدرس 2: إعمال صيغ المبالغة",
+"الدرس 3: إعمال اسم المفعول",
+"الدرس 4: الأدب في العصر الجاهلي",
+"الدرس 5: التشبيه وأركانه"
+ ],
+"اللغة الإنجليزية (Grammar)": [
+"Unit 1: Past Simple & Past Continuous",
+"Unit 2: Present Perfect & Past Perfect",
+"Unit 3: Future Forms (will / going to)",
+"Unit 4: Modal Verbs of Necessity",
+"Unit 5: Relative Clauses"
+ ],
+"اللغة الإنجليزية (Vocabulary)": [
+"Unit 1: Staying Healthy & First Aid",
+"Unit 2: Eating Around the World",
+"Unit 3: The Future of Food",
+"Unit 4
